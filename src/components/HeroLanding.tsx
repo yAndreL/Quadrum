@@ -61,7 +61,7 @@ export function HeroLanding({ animacaoAtiva }: Props) {
             preload="metadata"
             aria-hidden
           >
-            <source src="/hero-quadrum.mp4" type="video/mp4" />
+            <source src={`${import.meta.env.BASE_URL}hero-quadrum.mp4`} type="video/mp4" />
           </video>
         ) : (
           <div className="oh-foto-paisagem-quadrum absolute inset-0 hidden lg:block" />

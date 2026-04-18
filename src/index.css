@@ -136,7 +136,7 @@
    * fixed ancorado à viewport; em touch pequeno usa scroll por compatibilidade.
    */
   .oh-foto-paisagem-quadrum {
-    background-image: url('/hero-quadrum-mobile.png');
+    background-image: var(--oh-asset-hero-paisagem);
     /* Zoom leve: corta bordas (incl. canto inferior direito com marca d’água) sem perder o foco da cena */
     background-size: 118%;
     background-position: 72% 42%;

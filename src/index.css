@@ -1,0 +1,245 @@
+@import 'tailwindcss';
+
+/* Paleta alinhada à arte do hero (crepúsculo, roxo, ouro, portal) */
+:root {
+  --oh-midnight: #101426;
+  --oh-purple-muted: #2d243f;
+  --oh-void: #06080f;
+  --oh-coral: #ff8c69;
+  --oh-glow: #e0f7fa;
+
+  --oh-cream: #101426;
+  --oh-cream-deep: #0b0e18;
+  --oh-ink: #f4f2ff;
+  --oh-ink-soft: #9aa8c4;
+  --oh-yellow: #ffd580;
+  --oh-yellow-hot: #ffe9a8;
+  --oh-banner: rgba(255, 213, 128, 0.14);
+  --oh-dark: #0a0d18;
+  --oh-lime: #7dd3ea;
+  --oh-bar: #252a42;
+  --oh-border: rgba(224, 247, 250, 0.12);
+  --oh-card: #161c30;
+  --oh-quote-bg: rgba(255, 140, 105, 0.08);
+
+  --cor-fundo: var(--oh-cream);
+  --cor-superficie: var(--oh-card);
+  --cor-elevado: var(--oh-cream-deep);
+  --cor-texto: var(--oh-ink);
+  --cor-texto-mudo: var(--oh-ink-soft);
+  --cor-primaria: var(--oh-yellow);
+  --cor-primaria-hover: var(--oh-yellow-hot);
+  --cor-insight: var(--oh-ink-soft);
+  --cor-acento-alerta: var(--oh-coral);
+  --cor-sucesso: #5eead4;
+  --cor-borda: var(--oh-border);
+  --cor-nav-fundo: rgb(16 20 38 / 0.88);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--oh-cream);
+    color: var(--oh-ink);
+    -webkit-font-smoothing: antialiased;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  #root {
+    min-height: 100dvh;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  #root::-webkit-scrollbar {
+    display: none;
+  }
+
+  ::selection {
+    background-color: var(--oh-yellow);
+    color: var(--oh-void);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer utilities {
+  .oh-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+
+  .oh-ascii-grid {
+    background-color: transparent;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 12px,
+        rgba(224, 247, 250, 0.04) 12px,
+        rgba(224, 247, 250, 0.04) 13px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 10px,
+        rgba(224, 247, 250, 0.03) 10px,
+        rgba(224, 247, 250, 0.03) 11px
+      );
+    mask-image: radial-gradient(ellipse 85% 65% at 50% 28%, #000 15%, transparent 72%);
+  }
+
+  /** Scrim sobre vídeo (desktop) ou imagem (mobile) — texto à esquerda, arte à direita */
+  .oh-hero-scrim-left {
+    background: linear-gradient(
+      105deg,
+      rgba(16, 20, 38, 0.96) 0%,
+      rgba(16, 20, 38, 0.82) 28%,
+      rgba(45, 36, 63, 0.45) 50%,
+      rgba(16, 20, 38, 0.12) 68%,
+      transparent 82%
+    );
+  }
+
+  @media (max-width: 1023px) {
+    .oh-hero-scrim-left {
+      background: linear-gradient(
+        115deg,
+        rgba(16, 20, 38, 0.98) 0%,
+        rgba(16, 20, 38, 0.88) 36%,
+        rgba(16, 20, 38, 0.45) 62%,
+        transparent 88%
+      );
+    }
+  }
+
+  /**
+   * Foto de paisagem em tela cheia sem esticar na altura do documento (evita pixelização).
+   * fixed ancorado à viewport; em touch pequeno usa scroll por compatibilidade.
+   */
+  .oh-foto-paisagem-quadrum {
+    background-image: url('/hero-quadrum-mobile.png');
+    /* Zoom leve: corta bordas (incl. canto inferior direito com marca d’água) sem perder o foco da cena */
+    background-size: 118%;
+    background-position: 72% 42%;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    image-rendering: auto;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .oh-foto-paisagem-quadrum {
+      background-attachment: fixed;
+    }
+  }
+
+  /** Bloco pós-hero: mesma paisagem + vinheta (contraste nas bordas e no centro da leitura) */
+  .oh-corpo-vignette-bordas {
+    box-shadow:
+      inset 0 0 120px 56px rgba(6, 8, 15, 0.82),
+      inset 0 0 240px 100px rgba(6, 8, 15, 0.42),
+      inset 0 -72px 140px rgba(6, 8, 15, 0.62);
+  }
+
+  .oh-corpo-vignette-radial {
+    background: radial-gradient(
+      ellipse 70% 58% at 50% 42%,
+      rgba(16, 20, 38, 0.2) 0%,
+      rgba(6, 8, 15, 0.5) 55%,
+      rgba(6, 8, 15, 0.88) 100%
+    );
+  }
+
+  /** Glassmorphism moderado — cartões e painéis flutuando sobre o cenário */
+  .oh-vidro {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .oh-vidro-forte {
+    border: 1px solid rgba(255, 213, 128, 0.14);
+    background-color: rgba(6, 8, 15, 0.45);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /** Inclinação 3D no hover (só com ponteiro fino; desativado com prefers-reduced-motion via componente) */
+  .oh-vidro-tilt {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(0);
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    transition:
+      transform 0.14s ease-out,
+      box-shadow 0.28s ease,
+      border-color 0.28s ease;
+  }
+
+  .oh-vidro-tilt--ativo.oh-vidro,
+  .oh-vidro-tilt--ativo.oh-vidro-forte {
+    border-color: rgba(255, 224, 180, 0.32);
+    box-shadow:
+      0 14px 44px rgba(0, 0, 0, 0.38),
+      0 0 0 1px rgba(255, 213, 128, 0.22),
+      0 0 40px rgba(255, 213, 128, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  @keyframes oh-marca-scroll-esq {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .oh-animate-scroll-marcas-esq {
+    will-change: transform;
+    animation: oh-marca-scroll-esq 85s linear infinite;
+  }
+
+  /** Faixa de marcas controlada por JS (arrasto + scroll contínuo) — sem keyframes */
+  .oh-marquee-trilha {
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oh-vidro-tilt {
+    transform: none !important;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .oh-animate-scroll-marcas-esq {
+    animation: none !important;
+    transform: none !important;
+  }
+}

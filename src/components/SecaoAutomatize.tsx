@@ -49,13 +49,16 @@ type ItemGrade = { titulo: string; texto: string; Icone: LucideIcon };
 function GradeBloco({ barra, itens }: { barra: string; itens: readonly ItemGrade[] }) {
   return (
     <CartaoVidroHover3d className="overflow-hidden rounded-2xl">
-      <div className="oh-mono border-b border-white/10 bg-black/35 px-4 py-2 text-[11px] font-medium uppercase tracking-wide text-[var(--oh-ink)]/85 backdrop-blur-sm">
+      <div className="oh-mono border-b border-white/10 bg-black/35 px-4 py-2 text-center text-[11px] font-medium uppercase tracking-wide text-[var(--oh-ink)]/85 backdrop-blur-sm sm:text-left">
         {barra}
       </div>
       <div className="grid gap-6 p-6 sm:grid-cols-3 sm:p-8">
         {itens.map(({ titulo, texto, Icone }) => (
-          <div key={titulo}>
-            <div className="mb-4 flex aspect-square max-w-[140px] items-center justify-center rounded-2xl border border-white/10 bg-black/40">
+          <div
+            key={titulo}
+            className="flex flex-col items-center text-center sm:items-start sm:text-left"
+          >
+            <div className="mb-4 flex aspect-square w-full max-w-[140px] items-center justify-center rounded-2xl border border-white/10 bg-black/40">
               <Icone className="size-10 text-[var(--oh-yellow)]" strokeWidth={1.25} aria-hidden />
             </div>
             <h3 className="text-lg font-semibold text-[var(--oh-ink)]">{titulo}</h3>

@@ -151,6 +151,13 @@
     }
   }
 
+  /** Até `lg`: sem foto só abaixo do hero (corpo); hero no celular mantém `hero-quadrum-mobile.png`. */
+  @media (max-width: 1023px) {
+    .oh-corpo-pagina-cenario .oh-foto-paisagem-quadrum {
+      background-image: none;
+    }
+  }
+
   /** Bloco pós-hero: mesma paisagem + vinheta (contraste nas bordas e no centro da leitura) */
   .oh-corpo-vignette-bordas {
     box-shadow:

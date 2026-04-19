@@ -65,11 +65,7 @@ export function Rodape() {
         </nav>
 
         <p className="oh-mono mt-8 text-xs text-[var(--oh-ink-soft)]">
-          © {ano} Quadrum — landing de demonstração. Layout inspirado em{' '}
-          <a href="https://openhands.dev/" className="underline decoration-[var(--oh-ink)]/30 underline-offset-2">
-            OpenHands
-          </a>
-          . Sem afiliação.
+          © {ano} Quadrum — landing page de demonstração.
         </p>
         <a
           href="#"
